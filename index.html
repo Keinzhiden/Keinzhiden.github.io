@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peio Rouyre · Programmeur gameplay C++</title>
+<meta name="description" content="Portfolio de Peio Rouyre, programmeur gameplay C++ / Unreal Engine : jeux, moteur maison multijoueur, POC techniques.">
+<link rel="alternate" hreflang="en" href="en/index.html">
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #171a21;
+    --panel-2: #1e222b;
+    --line: #2a2f3a;
+    --text: #e6e8ec;
+    --muted: #9aa1ad;
+    --accent: #4fb3ff;
+    --accent-2: #ff6b5b;
+    --radius: 12px;
+    --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* En-tête */
+  header { padding: 72px 0 40px; border-bottom: 1px solid var(--line); position: relative; }
+  .lang {
+    position: absolute; top: 24px; right: 24px; font-size: 14px;
+    padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted);
+  }
+  .lang:hover { color: var(--text); border-color: var(--accent); text-decoration: none; }
+  .kicker { font-family: var(--mono); color: var(--accent); font-size: 14px; letter-spacing: .04em; }
+  h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.1; margin: 8px 0 12px; }
+  .lead { font-size: 19px; color: var(--muted); max-width: 720px; margin: 0 0 24px; }
+  .lead strong { color: var(--text); font-weight: 600; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--text); font-size: 15px;
+  }
+  .btn:hover { border-color: var(--accent); text-decoration: none; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #06121d; font-weight: 600; }
+
+  /* Sections */
+  section { padding: 56px 0 8px; }
+  h2 { font-size: 28px; margin: 0 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+
+  /* Filtres */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .filters button {
+    font: inherit; font-size: 14px; cursor: pointer;
+    padding: 7px 14px; border-radius: 999px;
+    border: 1px solid var(--line); background: transparent; color: var(--muted);
+  }
+  .filters button:hover { color: var(--text); }
+  .filters button[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+  /* Cartes projet */
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .card.featured { grid-column: 1 / -1; flex-direction: row; }
+  .card.featured .media { flex: 0 0 56%; aspect-ratio: auto; min-height: 340px; }
+  .card[hidden] { display: none; }
+  .media { aspect-ratio: 16 / 9; background: #000; position: relative; overflow: hidden; }
+  .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .media img.contain { object-fit: contain; }
+  .media.placeholder {
+    display: grid; place-items: center; text-align: center; padding: 24px;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(79,179,255,.18), transparent 55%),
+      radial-gradient(circle at 80% 80%, rgba(255,107,91,.16), transparent 50%),
+      var(--panel-2);
+  }
+  .media.placeholder .big { font-size: 34px; font-weight: 700; letter-spacing: -.01em; }
+  .media.placeholder .small { color: var(--muted); font-family: var(--mono); font-size: 13px; margin-top: 6px; }
+  .media pre {
+    margin: 0; padding: 50px 22px 22px; height: 100%; overflow: hidden;
+    font: 13px/1.55 var(--mono); color: #c9d1dc; background: #0b0d11;
+  }
+  .media pre .k { color: #ff8f7a; } .media pre .t { color: #7cc7ff; } .media pre .c { color: #6b7380; }
+  .badge {
+    position: absolute; top: 12px; left: 12px; font-size: 12px; font-weight: 600;
+    padding: 4px 10px; border-radius: 999px; background: rgba(0,0,0,.7); color: #fff;
+    border: 1px solid rgba(255,255,255,.15);
+  }
+  .body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .body h3 { margin: 0; font-size: 22px; }
+  .meta { font-size: 13px; color: var(--muted); font-family: var(--mono); }
+  .body p { margin: 0; color: #cdd2da; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags span {
+    font-size: 12px; padding: 3px 9px; border-radius: 6px;
+    background: var(--panel-2); border: 1px solid var(--line); color: var(--muted);
+  }
+  ul.points { margin: 0; padding-left: 18px; color: #cdd2da; }
+  ul.points li { margin: 3px 0; }
+  ul.points strong { color: var(--text); }
+  details { border-top: 1px solid var(--line); padding-top: 10px; }
+  summary { cursor: pointer; color: var(--accent); font-size: 14px; }
+  details[open] summary { margin-bottom: 8px; }
+  details img { width: 100%; border-radius: 8px; margin-top: 8px; background: #000; }
+  .card-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: auto; padding-top: 6px; font-size: 14px; }
+  .note { font-size: 13px; color: var(--muted); font-style: italic; }
+
+  /* Petits POC */
+  .mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .mini div { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+  .mini h4 { margin: 0 0 4px; font-size: 16px; }
+  .mini p { margin: 0; font-size: 14px; color: var(--muted); }
+
+  /* Expérience */
+  .xp { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .xp .card { padding: 22px; gap: 10px; }
+  .skills { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; font-size: 15px; }
+  .skills dt { color: var(--muted); }
+  .skills dd { margin: 0; }
+
+  footer { margin-top: 64px; padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  footer .links { margin-top: 12px; }
+
+  @media (max-width: 860px) {
+    .grid, .xp { grid-template-columns: 1fr; }
+    .card.featured { flex-direction: column; }
+    .card.featured .media { min-height: 0; aspect-ratio: 16 / 9; }
+    .mini { grid-template-columns: 1fr; }
+    header { padding-top: 48px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="lang" href="en/index.html" hreflang="en" lang="en">English</a>
+  <div class="wrap">
+    <div class="kicker">// programmeur gameplay · C++ · Unreal Engine</div>
+    <h1>Peio Rouyre</h1>
+    <p class="lead">
+      4 ans chez <strong>Big Bad Wolf Studios</strong> (<strong>Cthulhu: The Cosmic Abyss</strong>, port Xbox Series).
+      À côté, je développe <strong>mon propre moteur C++ multijoueur</strong>, qui tourne sur PC, Android et le web,
+      et des prototypes techniques : rendu logiciel, IA, procédural.
+    </p>
+    <div class="links">
+      <a class="btn primary" href="#projets">Voir les projets</a>
+      <a class="btn" href="https://github.com/Keinzhiden">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/peio-rouyre">LinkedIn</a>
+      <a class="btn" href="mailto:rouyre.peio@outlook.fr">Me contacter</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="projets">
+    <h2>Projets</h2>
+    <p class="sub">Jeux, moteur et prototypes. Les visuels sont des captures réelles des projets.</p>
+
+    <div class="filters" role="group" aria-label="Filtrer les projets">
+      <button type="button" data-filter="all" aria-pressed="true">Tout</button>
+      <button type="button" data-filter="jeu" aria-pressed="false">Jeux</button>
+      <button type="button" data-filter="moteur" aria-pressed="false">Moteur &amp; réseau</button>
+      <button type="button" data-filter="rendu" aria-pressed="false">Rendu</button>
+      <button type="button" data-filter="ia" aria-pressed="false">IA</button>
+    </div>
+
+    <div class="grid">
+
+      <!-- GunCarrier -->
+      <article class="card featured" data-cat="jeu moteur">
+        <div class="media">
+          <img src="assets/horde.gif" alt="GunCarrier : le joueur affronte une horde de zombies en vue de dessus">
+          <span class="badge">En développement</span>
+        </div>
+        <div class="body">
+          <h3>GunCarrier</h3>
+          <div class="meta">Twin-stick shooter · depuis 2026 · Windows &amp; Android</div>
+          <p>Des hordes de zombies dans une ville ouverte générée procéduralement, en coop multijoueur. Le jeu tourne sur mon propre moteur.</p>
+          <ul class="points">
+            <li><strong>Optimisation mobile</strong> : 128 zombies à l'écran, de 11 à 65 FPS sur un Galaxy A14.</li>
+            <li><strong>Réseau</strong> : simulation à 120 Hz, prédiction et réconciliation client, serveur maître avec comptes.</li>
+            <li><strong>Démembrement</strong> : chaque zombie est un « paper doll » de membres séparés.</li>
+            <li><strong>Monde procédural</strong> : chunks générés depuis une graine, intérieurs sur plusieurs étages, refuges et clans.</li>
+          </ul>
+          <details>
+            <summary>Détails techniques</summary>
+            <ul class="points">
+              <li>Hasard déterministe : chaque tirage passe par un compteur haché sur la graine, donc un scénario se rejoue à l'identique.</li>
+              <li>Perception des zombies (vue et ouïe), pathfinding, traits variés.</li>
+              <li>Nuit : lampes torches avec occultation, sprites à normal maps, flash de tir.</li>
+              <li>Outils : éditeur de cartes, panneau d'édition du générateur, éditeur de cinématiques, pipeline Aseprite qui partage une animation entre toutes les variantes de zombie grâce à une carte d'UV.</li>
+            </ul>
+            <img src="assets/worldgen_overview.png" alt="Vue d'ensemble d'une ville générée : quartiers et bâtiments" loading="lazy">
+            <p class="note">Vue d'ensemble d'une ville générée par le monde procédural.</p>
+          </details>
+          <div class="card-links">
+            <a href="https://github.com/Keinzhiden/GunCarrier-showcase">Page du projet →</a>
+            <span class="note">Code privé, je le présente volontiers en entretien.</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Moteur LBP -->
+      <article class="card" data-cat="moteur">
+        <div class="media">
+<pre><span class="c">// Les types s'enregistrent eux-mêmes,</span>
+<span class="c">// la carte les instancie par leur nom.</span>
+<span class="k">struct</span> <span class="t">HealthComponent</span> : Component {
+    FACTORY_DECLARATION(Component,
+                        HealthComponent)
+    <span class="k">float</span> hp = <span class="t">100.f</span>;
+};
+
+<span class="k">class</span> <span class="t">SCombat</span> : <span class="k">public</span> System {
+    <span class="k">void</span> OnUpdate(<span class="k">float</span> dt,
+                  World&amp; world) <span class="k">override</span>;
+};</pre>
+          <span class="badge">Moteur maison</span>
+        </div>
+        <div class="body">
+          <h3>Moteur LBP</h3>
+          <div class="meta">C++17 · OpenGL · depuis décembre 2025</div>
+          <p>Le moteur sur lequel tournent GunCarrier et mon FPS multijoueur.</p>
+          <ul class="points">
+            <li>Architecture <strong>ECS</strong>, types enregistrés par fabrique, cartes au format texte.</li>
+            <li>Rendu OpenGL sur un <strong>thread dédié</strong>, physique à pas fixe.</li>
+            <li>Réseau UDP client-serveur avec <strong>prédiction côté client</strong>.</li>
+            <li><strong>Éditeur intégré</strong>, animation squelettale, interface utilisateur.</li>
+            <li>Moteur, jeu et application séparés (DLL), et un script crée un nouveau projet de jeu.</li>
+          </ul>
+          <div class="card-links"><span class="note">Code privé.</span></div>
+        </div>
+      </article>
+
+      <!-- Shurimote -->
+      <article class="card" data-cat="jeu moteur">
+        <div class="media placeholder">
+          <div>
+            <div class="big">Shurimote</div>
+            <div class="small">FPS multijoueur · publié</div>
+          </div>
+          <span class="badge">Publié</span>
+        </div>
+        <div class="body">
+          <h3>Shurimote</h3>
+          <div class="meta">FPS multijoueur · 2026 · moteur maison</div>
+          <p>Un FPS multijoueur publié, où les tirs téléguidés créent des plateformes.</p>
+          <ul class="points">
+            <li>Gestion réseau d'un <strong>projectile non déterministe</strong> piloté par le joueur.</li>
+            <li>Serveur dédié, serveur maître, <strong>mise à jour automatique</strong>.</li>
+          </ul>
+          <div class="card-links">
+            <a href="https://github.com/Keinzhiden/shurimote-releases">Télécharger le jeu →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2.5D -->
+      <article class="card" data-cat="rendu">
+        <div class="media">
+          <img src="assets/walk.gif" alt="Déplacement dans les secteurs du moteur 2.5D" loading="lazy">
+          <span class="badge">POC technique</span>
+        </div>
+        <div class="body">
+          <h3>2.5D Software Renderer</h3>
+          <div class="meta">C++ · rendu logiciel · façon Duke Nukem 3D</div>
+          <p>Un moteur de rendu « Build engine » écrit de zéro, où chaque pixel est calculé sur le CPU.</p>
+          <ul class="points">
+            <li>Rendu par <strong>secteurs et portails</strong>, chaque portail restreint la fenêtre où le secteur voisin peut dessiner.</li>
+            <li>Clipping au plan proche, hauteurs de sol et de plafond par secteur, regard vertical par cisaillement.</li>
+            <li>Occlusion verticale par colonne, qui supprime l'essentiel de l'overdraw.</li>
+          </ul>
+          <details>
+            <summary>Voir le rendu pas à pas</summary>
+            <img src="assets/portals.gif" alt="Mode débogage : la vue se remplit secteur par secteur" loading="lazy" class="contain">
+            <p class="note">En magenta, ce qui n'est pas encore dessiné.</p>
+          </details>
+          <div class="card-links">
+            <a href="https://github.com/Keinzhiden/2.5D_Software_Renderer">Code source →</a>
+            <a href="https://github.com/Keinzhiden/2.5D_Software_Renderer/releases/latest">Télécharger (Windows)</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Mars Lander GA -->
+      <article class="card" data-cat="ia">
+        <div class="media">
+          <img src="assets/marslander.gif" alt="Trajectoires d'une population d'atterrisseurs, la meilleure en magenta" loading="lazy">
+          <span class="badge">POC technique</span>
+        </div>
+        <div class="body">
+          <h3>Mars Lander : algorithme génétique</h3>
+          <div class="meta">C++ · SFML · puzzle CodinGame</div>
+          <p>Poser une capsule sur la seule zone plate du terrain, avec un carburant limité, une vitesse faible et l'engin à la verticale.</p>
+          <ul class="points">
+            <li>200 individus de 200 gènes (rotation, poussée), simulés avec la physique du jeu.</li>
+            <li>Sélection par tournoi, croisement pondéré, <strong>mutation ciblée</strong> avant le tour du crash.</li>
+          </ul>
+          <div class="card-links">
+            <a href="https://github.com/Keinzhiden/MarsLanderGA">Code source →</a>
+            <a href="https://github.com/Keinzhiden/MarsLanderGA/releases/latest">Télécharger (Windows)</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Mars Lander NEAT -->
+      <article class="card" data-cat="ia">
+        <div class="media">
+          <img src="assets/neat.png" alt="Atterrissage réussi par un réseau de neurones, avec le réseau affiché à droite" loading="lazy" class="contain">
+          <span class="badge">POC technique</span>
+        </div>
+        <div class="body">
+          <h3>Mars Lander : NEAT et PPO</h3>
+          <div class="meta">C++ · neuroévolution · apprentissage par renforcement</div>
+          <p>La suite du projet précédent : cette fois, chaque atterrisseur est piloté tour par tour par un réseau de neurones, et doit réussir sur toutes les cartes.</p>
+          <ul class="points">
+            <li>Deux populations <strong>NEAT</strong> : un pilote qui suit le chemin, un atterrisseur qui prend la main près de la zone.</li>
+            <li>Chemin calculé sur un <strong>graphe de visibilité</strong> du terrain, recalculé en vol.</li>
+            <li>Comparaison avec un réseau entraîné par <strong>PPO</strong>.</li>
+          </ul>
+          <div class="card-links">
+            <a href="https://github.com/Keinzhiden/MarsLanderNEAT">Code source →</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <h3 style="margin:40px 0 14px">Autres prototypes</h3>
+    <div class="mini">
+      <div data-cat="rendu"><h4>Raycaster</h4><p>Rendu pseudo-3D à la Wolfenstein.</p></div>
+      <div data-cat="rendu"><h4>Génération procédurale</h4><p>Bruit de Perlin et Marching Cubes.</p></div>
+      <div><h4>Physique de Verlet</h4><p>Intégration de Verlet, contraintes et cordes.</p></div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Expérience</h2>
+    <p class="sub">Professionnelle, sur Unreal Engine.</p>
+    <div class="xp">
+      <div class="card">
+        <h3 style="margin:0">Programmeur · Big Bad Wolf Studios</h3>
+        <div class="meta">2022 – août 2026 · Cthulhu: The Cosmic Abyss</div>
+        <ul class="points">
+          <li><strong>Port Xbox Series X|S</strong> : profiling (Unreal Insights), 60 FPS et 7 Go de mémoire au maximum, fuites mémoire, certifications.</li>
+          <li><strong>Portails</strong> : téléportation et rendu, outil de placement et de liaison.</li>
+          <li><strong>Caméra cinématique interactive</strong> : blends entre gameplay et Sequencer, prévisualisation dans l'éditeur.</li>
+          <li><strong>CI/CD</strong> : scripts de build Jenkins et SVN.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin:0">Compétences</h3>
+        <dl class="skills">
+          <dt>Langages</dt><dd>C++, C#, GLSL/HLSL, Python, Lua, PowerShell</dd>
+          <dt>Moteurs</dt><dd>Unreal Engine (C++, Blueprints, Sequencer), Unity, moteur maison</dd>
+          <dt>Réseau</dt><dd>Prédiction client, rollback, favor the shooter, jitter buffer</dd>
+          <dt>Consoles</dt><dd>Xbox Series X|S, certifications, support sur PS5</dd>
+          <dt>Formation</dt><dd>Master Jeux Vidéo, Game Programming (Ynov Bordeaux)</dd>
+          <dt>Langues</dt><dd>Anglais C1, espagnol B1</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Basé à Bordeaux, mobile en France, ouvert au télétravail.
+    <div class="links">
+      <a class="btn" href="mailto:rouyre.peio@outlook.fr">rouyre.peio@outlook.fr</a>
+      <a class="btn" href="https://www.linkedin.com/in/peio-rouyre">LinkedIn</a>
+      <a class="btn" href="https://github.com/Keinzhiden">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const buttons = document.querySelectorAll('.filters button');
+  const items = document.querySelectorAll('.grid .card, .mini > div');
+  buttons.forEach(b => b.addEventListener('click', () => {
+    const f = b.dataset.filter;
+    buttons.forEach(x => x.setAttribute('aria-pressed', x === b));
+    items.forEach(el => {
+      const cats = (el.dataset.cat || '').split(' ');
+      el.hidden = f !== 'all' && !cats.includes(f);
+    });
+  }));
+</script>
+</body>
+</html>
