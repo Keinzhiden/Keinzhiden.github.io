@@ -76,6 +76,7 @@
   .media { aspect-ratio: 16 / 9; background: #000; position: relative; overflow: hidden; }
   .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .media img.contain { object-fit: contain; }
+  .media video { width: 100%; height: 100%; object-fit: cover; display: block; }
   .media.placeholder {
     display: grid; place-items: center; text-align: center; padding: 24px;
     background:
@@ -172,6 +173,7 @@
       <button type="button" data-filter="moteur" aria-pressed="false">Moteur &amp; réseau</button>
       <button type="button" data-filter="rendu" aria-pressed="false">Rendu</button>
       <button type="button" data-filter="ia" aria-pressed="false">IA</button>
+      <button type="button" data-filter="proc" aria-pressed="false">Procédural</button>
     </div>
 
     <div class="grid">
@@ -185,12 +187,12 @@
         <div class="body">
           <h3>GunCarrier</h3>
           <div class="meta">Twin-stick shooter · depuis 2026 · Windows &amp; Android</div>
-          <p>Des hordes de zombies dans une ville ouverte générée procéduralement, en coop multijoueur. Le jeu tourne sur mon propre moteur.</p>
+          <p>Des hordes de zombies dans une ville ouverte, en coop multijoueur. Le jeu tourne sur mon propre moteur.</p>
           <ul class="points">
-            <li><strong>Optimisation mobile</strong> : 128 zombies à l'écran, de 11 à 65 FPS sur un Galaxy A14.</li>
+            <li><strong>Optimisation mobile</strong> : 128 zombies à l'écran, de 11 à 65 FPS sur un téléphone bas de gamme.</li>
             <li><strong>Réseau</strong> : simulation à 120 Hz, prédiction et réconciliation client, serveur maître avec comptes.</li>
             <li><strong>Démembrement</strong> : chaque zombie est un « paper doll » de membres séparés.</li>
-            <li><strong>Monde procédural</strong> : chunks générés depuis une graine, intérieurs sur plusieurs étages, refuges et clans.</li>
+            <li><strong>Game feel</strong> : secousse et kick caméra réglés par arme, flash de tir qui éclaire la scène, douilles éjectées, gerbes de sang qui suivent le zombie touché, tir prédit côté client pour un retour immédiat.</li>
           </ul>
           <details>
             <summary>Détails techniques</summary>
@@ -198,10 +200,8 @@
               <li>Hasard déterministe : chaque tirage passe par un compteur haché sur la graine, donc un scénario se rejoue à l'identique.</li>
               <li>Perception des zombies (vue et ouïe), pathfinding, traits variés.</li>
               <li>Nuit : lampes torches avec occultation, sprites à normal maps, flash de tir.</li>
-              <li>Outils : éditeur de cartes, panneau d'édition du générateur, éditeur de cinématiques, pipeline Aseprite qui partage une animation entre toutes les variantes de zombie grâce à une carte d'UV.</li>
+              <li>Outils : éditeur de cartes, éditeur de cinématiques, pipeline Aseprite qui partage une animation entre toutes les variantes de zombie grâce à une carte d'UV.</li>
             </ul>
-            <img src="assets/worldgen_overview.png" alt="Vue d'ensemble d'une ville générée : quartiers et bâtiments" loading="lazy">
-            <p class="note">Vue d'ensemble d'une ville générée par le monde procédural.</p>
           </details>
           <div class="card-links">
             <span class="note">Code privé, je le présente volontiers en entretien.</span>
@@ -243,11 +243,8 @@
 
       <!-- Shurimote -->
       <article class="card" data-cat="jeu moteur">
-        <div class="media placeholder">
-          <div>
-            <div class="big">Shurimote</div>
-            <div class="small">FPS multijoueur · publié</div>
-          </div>
+        <div class="media">
+          <video src="assets/shurimote.mp4" poster="assets/shurimote.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Extrait de partie de Shurimote : tirs téléguidés qui créent des plateformes"></video>
           <span class="badge">Publié</span>
         </div>
         <div class="body">
@@ -260,6 +257,27 @@
           </ul>
           <div class="card-links">
             <a href="https://github.com/Keinzhiden/shurimote-releases">Télécharger le jeu →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Rise To Paradise -->
+      <article class="card" data-cat="jeu proc">
+        <div class="media">
+          <video src="assets/risetoparadise.mp4" poster="assets/risetoparadise.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Extrait de partie de Rise To Paradise : le personnage grimpe une tour en sautant et en tirant"></video>
+          <span class="badge">Projet de Master</span>
+        </div>
+        <div class="body">
+          <h3>Rise To Paradise</h3>
+          <div class="meta">Jeu d'arcade · Unity · Master · jouable dans le navigateur</div>
+          <p>Un jeu d'arcade où l'on grimpe une tour le plus haut possible pour marquer des points, réalisé en Master avec une contrainte : <strong>un seul bouton</strong>.</p>
+          <ul class="points">
+            <li>Une seule touche : chaque saut déclenche aussi un tir, il faut donc tout jouer sur le timing.</li>
+            <li><strong>Niveau infini et procédural</strong>, avec une difficulté qui augmente à mesure que l'on monte.</li>
+            <li>Tout le <strong>pixel art</strong> est fait par moi.</li>
+          </ul>
+          <div class="card-links">
+            <a href="https://keinzhiden.itch.io/rise-to-paradise">Jouer sur itch.io →</a>
           </div>
         </div>
       </article>
@@ -286,6 +304,52 @@
           </details>
           <div class="card-links">
             <a href="https://github.com/Keinzhiden/2.5D_Software_Renderer">Code source →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Raycaster -->
+      <article class="card" data-cat="rendu">
+        <div class="media">
+          <img src="assets/raycaster.png" alt="Vue en pseudo-3D d'un couloir, avec la position du joueur et un rayon tracé par-dessus" loading="lazy">
+          <span class="badge">POC technique</span>
+        </div>
+        <div class="body">
+          <h3>Raycaster</h3>
+          <div class="meta">C++ · SFML · 2021</div>
+          <p>Un rendu pseudo-3D par lancer de rayons sur une grille, à la Wolfenstein 3D, écrit en deux jours.</p>
+          <ul class="points">
+            <li>Un rayon par colonne d'écran, sur tout l'angle de vision.</li>
+            <li>Correction de l'effet <strong>fish-eye</strong> par le cosinus de l'angle du rayon.</li>
+            <li>Hauteur des murs inversement proportionnelle à la distance, assombris avec l'éloignement.</li>
+          </ul>
+          <div class="card-links">
+            <a href="https://github.com/Keinzhiden/myRaycasting">Code source →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Génération 2D -->
+      <article class="card" data-cat="proc">
+        <div class="media">
+          <img src="assets/perlin1.png" alt="Carte 2D générée : collines, mer, grottes et arbres" loading="lazy">
+          <span class="badge">Projet de Master</span>
+        </div>
+        <div class="body">
+          <h3>Génération de monde 2D</h3>
+          <div class="meta">C++ · SFML · libnoise · Master 1, 2021</div>
+          <p>Une génération de carte 2D à la Terraria, réalisée en deux semaines pendant mon Master 1.</p>
+          <ul class="points">
+            <li>Relief : un bruit de contrôle choisit entre <strong>plaines et montagnes</strong>, avec de l'eau et du sable sous le niveau de la mer.</li>
+            <li><strong>Grottes</strong>, pierre et minerais (or, diamant) dont la répartition dépend de la profondeur.</li>
+            <li>Arbres et neige en surface, enfer de lave et d'obsidienne tout au fond.</li>
+          </ul>
+          <details>
+            <summary>Voir les profondeurs</summary>
+            <img src="assets/perlin2.png" alt="Profondeurs de la carte : pierre, or, diamant, puis lave et obsidienne" loading="lazy">
+          </details>
+          <div class="card-links">
+            <a href="https://github.com/Keinzhiden/2DMapGenerationwPerlinNoise">Code source →</a>
           </div>
         </div>
       </article>
@@ -331,8 +395,7 @@
 
     <h3 style="margin:40px 0 14px">Autres prototypes</h3>
     <div class="mini">
-      <div data-cat="rendu"><h4>Raycaster</h4><p>Rendu pseudo-3D à la Wolfenstein.</p></div>
-      <div data-cat="rendu"><h4>Génération procédurale</h4><p>Bruit de Perlin et Marching Cubes.</p></div>
+      <div data-cat="proc"><h4>Marching Cubes</h4><p>Extraction d'une surface 3D à partir d'un champ de densité.</p></div>
       <div><h4>Physique de Verlet</h4><p>Intégration de Verlet, contraintes et cordes.</p></div>
     </div>
   </section>
@@ -354,11 +417,11 @@
       <div class="card">
         <h3 style="margin:0">Compétences</h3>
         <dl class="skills">
-          <dt>Langages</dt><dd>C++, C#, GLSL/HLSL, Python, Lua, PowerShell</dd>
+          <dt>Langages</dt><dd>C++, C#, GLSL/HLSL, PowerShell, Python</dd>
           <dt>Moteurs</dt><dd>Unreal Engine (C++, Blueprints, Sequencer), Unity, moteur maison</dd>
           <dt>Réseau</dt><dd>Prédiction client, rollback, favor the shooter, jitter buffer</dd>
           <dt>Consoles</dt><dd>Xbox Series X|S, certifications, support sur PS5</dd>
-          <dt>Formation</dt><dd>Master Jeux Vidéo, Game Programming (Ynov Bordeaux)</dd>
+          <dt>Formation</dt><dd>Master Jeux Vidéo, Game Programming (Ynov Bordeaux), Licence Pro Programmation avancée</dd>
           <dt>Langues</dt><dd>Anglais C1, espagnol B1</dd>
         </dl>
       </div>
